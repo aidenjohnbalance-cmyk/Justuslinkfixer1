@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just Us Link Fixer</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(135deg, #1b1b2f, #3a3a5c);
+    color: #00ffea;
+    text-align: center;
+  }
+
+  h1 {
+    margin-top: 50px;
+    text-shadow: 2px 2px 5px #000;
+    font-size: 32px;
+  }
+
+  .link-box {
+    margin-top: 60px;
+    display: inline-block;
+    background: rgba(20, 20, 40, 0.9);
+    padding: 25px;
+    border-radius: 15px;
+  }
+
+  input {
+    width: 80%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px #00ffea;
+  }
+
+  button {
+    padding: 12px 24px;
+    font-size: 16px;
+    background: #00ffea;
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00ffea;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    background: #00accc;
+  }
+
+  .fixed-link {
+    margin-top: 20px;
+    font-size: 18px;
+    word-break: break-all;
+    color: #fff;
+    text-shadow: 0 0 8px #ff00ff;
+  }
+
+  .copy-btn {
+    margin-top: 10px;
+    padding: 8px 20px;
+    font-size: 14px;
+    border-radius: 10px;
+    border: none;
+    background: #ff00ff;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .copy-btn:hover {
+    background: #cc00cc;
+    transform: scale(1.05);
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Just Us Link Fixer</h1>
+
+<div class="link-box">
+  <input type="text" id="socialLink" placeholder="Paste any YT, TikTok, IG, FB link here">
+  <br>
+  <button onclick="fixLink()">Fix Link</button>
+
+  <div class="fixed-link" id="finalLink"></div>
+  <button class="copy-btn" id="copyBtn" onclick="copyLink()" style="display:none;">Copy</button>
+</div>
+
+<script>
+function fixLink() {
+  const link = document.getElementById("socialLink").value.trim();
+  if (!link) {
+    alert("Please paste a link first!");
+    return;
+  }
+
+  // Remove https://www. and trailing slash
+  const fixed = link.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  const display = "https://" + fixed;
+
+  document.getElementById("finalLink").innerHTML = `<a href="${display}" target="_blank">${display}</a>`;
+
+  // Show the copy button
+  document.getElementById("copyBtn").style.display = "inline-block";
+}
+
+function copyLink() {
+  const finalLink = document.getElementById("finalLink").innerText;
+  navigator.clipboard.writeText(finalLink).then(() => {
+    alert("Link copied to clipboard!");
+  }).catch(err => {
+    alert("Failed to copy link.");
+    console.error(err);
+  });
+}
+</script>
+
+</body>
+</html>
